@@ -1,5 +1,5 @@
-/* 시험지 허브 서비스워커 v1.2.3 */
-var CACHE = "hub-1.2.3";
+/* 시험지 허브 서비스워커 v1.2.4 */
+var CACHE = "hub-1.2.4";
 var ASSETS = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", function(e){ self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS).catch(function(){}); })); });
 self.addEventListener("activate", function(e){ e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ if(k!==CACHE) return caches.delete(k); })); }).then(function(){ return self.clients.claim(); })); });
